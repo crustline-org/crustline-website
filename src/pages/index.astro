@@ -52,21 +52,6 @@ const steps = [
   },
 ];
 
-const limits = [
-  {
-    title: 'It does not hide a public address',
-    text: 'In Public mode everyone can learn your server address. Choose Private if that matters to you.',
-  },
-  {
-    title: 'It does not stop network floods',
-    text: 'Protection against large attacks on your address still comes from your hosting provider.',
-  },
-  {
-    title: 'It does not run your game',
-    text: 'Gameplay, synchronisation and mods stay with your engine. Crustline handles discovery and sign-in.',
-  },
-];
-
 const faq = [
   {
     q: 'What if the original developers disappear?',
@@ -208,25 +193,7 @@ const faq = [
     </div>
   </section>
 
-  <section class="wrap block split" id="limits">
-    <div>
-      <div class="kicker">Plain facts</div>
-      <h2 class="h2">What Crustline does not do</h2>
-      <p class="sub">You should know the limits before you rely on it.</p>
-    </div>
-    <div class="rows">
-      {
-        limits.map((item) => (
-          <div>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="wrap split faq" aria-labelledby="faq-title">
+  <section class="wrap block split" aria-labelledby="faq-title">
     <h2 class="h2" id="faq-title">Questions owners ask</h2>
     <div class="rows">
       {
@@ -604,7 +571,7 @@ const faq = [
     font-weight: 600;
   }
 
-  /* Limits and questions */
+  /* Questions */
   .split {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
@@ -612,18 +579,8 @@ const faq = [
     align-items: start;
   }
 
-  .faq {
-    padding-bottom: var(--section);
-  }
-
-  .faq .h2 {
+  .split .h2 {
     margin-top: 0;
-  }
-
-  .sub {
-    margin-top: 18px;
-    font-size: 19px;
-    color: var(--muted);
   }
 
   .rows > div {
