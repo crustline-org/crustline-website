@@ -10,7 +10,6 @@ export const SITE = {
 export const MAIN_NAV = [
   { label: 'For server owners', href: '/#compare' },
   { label: 'Docs', href: '/docs/' },
-  { label: 'Limits', href: '/#limits' },
   { label: 'Source code', href: SITE.sourceUrl },
 ] as const;
 
