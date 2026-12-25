@@ -24,13 +24,18 @@
   --on-field: #ffffff;
   --on-field-muted: #dbe6fd;
 
-  /* The planet is white in both themes and drawn in blue ink. */
-  --globe-from: #ffffff;
-  --globe-to: #c9d6ee;
-  --globe-edge: #aabfe4;
-  --globe-ink: #1550cc;
+  /* The planet. Lines have separate colours over the page and over the disc. */
+  --globe-from: #4a86ff;
+  --globe-to: #0d3a9e;
+  --globe-edge: #1550cc;
+  --globe-ink: #ffffff;
   --globe-arc: #1550cc;
   --globe-pulse: #061c4d;
+  --globe-arc-disc: #a9c6ff;
+  --globe-pulse-disc: #ffffff;
+  --globe-node: #1550cc;
+  --globe-main: #ffffff;
+  --globe-label: #0b2a6b;
   --globe-shadow: rgba(13, 34, 84, 0.16);
 
   --font-body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -46,26 +51,28 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #0b0c0e;
-  --bg-alt: #121316;
-  --surface: #17181c;
-  --line: #2a2c32;
-  --line-strong: #50545e;
+  --bg: #1e2634;
+  --bg-alt: #252e3e;
+  --surface: #2b3547;
+  --line: #3a465b;
+  --line-strong: #65738c;
   --text: #ffffff;
-  --muted: #a9adb7;
-  --accent: #82acff;
-  --accent-hover: #abc7ff;
+  --muted: #b9c2d1;
+  --accent: #94b8ff;
+  --accent-hover: #bcd2ff;
   --on-accent: #08142e;
-  --highlight: #1b2233;
+  --highlight: #2f4168;
   --ok: #6fd6a0;
-  --ok-bg: #12301f;
+  --ok-bg: #1c4636;
   --warn: #f0c36b;
-  --warn-bg: #2e2410;
+  --warn-bg: #453a22;
 
-  --globe-to: #b4c5e6;
-  --globe-edge: #ffffff;
-  --globe-arc: #7fa5f2;
-  --globe-pulse: #1f66ff;
+  --globe-from: #5b93ff;
+  --globe-to: #1a4fc4;
+  --globe-edge: #6d9dff;
+  --globe-arc: #94b8ff;
+  --globe-pulse: #ffffff;
+  --globe-arc-disc: #c2d6ff;
   --globe-shadow: transparent;
 }
 
