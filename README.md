@@ -59,6 +59,26 @@ Copy `.env.example` to `.env` if you need to change a value.
 
 The live network band on the home page is shown only when `PUBLIC_STATS_URL` is set and the endpoint answers with valid numbers. Without it the band stays hidden, so the site never shows numbers that are not real.
 
+## Deployment
+
+The site is hosted on [bunny.net](https://bunny.net) at `https://crustline.online`. Every push to `main` builds the site and publishes it through `.github/workflows/bunny-sites.yml`. The workflow can also be started by hand from the Actions tab.
+
+One-time setup, done with the [bunny.net CLI](https://bunny.net/docs/cli):
+
+```sh
+bunny login
+bunny sites create crustline-website --domain crustline.online
+bunny sites domains ssl crustline.online
+```
+
+`bunny sites create` prints the DNS record to add for the domain. The workflow reads the API key from the `BUNNYNET_API_KEY` repository secret. The key is never stored in the repository.
+
+To roll back to the previous deploy:
+
+```sh
+bunny sites deployments publish --previous --site crustline-website
+```
+
 ## The globe
 
 The home page globe is drawn from `src/data/globe.json`, a lattice of points over land. To rebuild it, download the 110m land file from Natural Earth and run:
