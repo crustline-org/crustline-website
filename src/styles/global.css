@@ -24,18 +24,17 @@
   --on-field: #ffffff;
   --on-field-muted: #dbe6fd;
 
-  /* The planet. Lines have separate colours over the page and over the disc. */
-  --globe-from: #4a86ff;
-  --globe-to: #0d3a9e;
-  --globe-edge: #1550cc;
-  --globe-ink: #ffffff;
+  /* The planet takes the tone of the page; its land and lines are blue. */
+  --globe-from: #ffffff;
+  --globe-to: #e3e9f2;
+  --globe-edge: #c3cddd;
+  --globe-ink: #1550cc;
   --globe-arc: #1550cc;
-  --globe-pulse: #061c4d;
-  --globe-arc-disc: #a9c6ff;
-  --globe-pulse-disc: #ffffff;
-  --globe-node: #1550cc;
-  --globe-main: #ffffff;
-  --globe-label: #0b2a6b;
+  --globe-pulse: #0b2a6b;
+  --globe-node: #ffffff;
+  --globe-main: #1550cc;
+  --globe-label: #1b2740;
+  --globe-label-main: #1550cc;
   --globe-shadow: rgba(13, 34, 84, 0.16);
 
   --font-body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -67,12 +66,16 @@
   --warn: #f0c36b;
   --warn-bg: #453a22;
 
-  --globe-from: #5b93ff;
-  --globe-to: #1a4fc4;
-  --globe-edge: #6d9dff;
+  --globe-from: #3d4b64;
+  --globe-to: #242e40;
+  --globe-edge: #5a6a86;
   --globe-arc: #94b8ff;
   --globe-pulse: #ffffff;
-  --globe-arc-disc: #c2d6ff;
+  --globe-ink: #94b8ff;
+  --globe-node: #1e2634;
+  --globe-main: #ffffff;
+  --globe-label: #141b28;
+  --globe-label-main: #1550cc;
   --globe-shadow: transparent;
 }
 

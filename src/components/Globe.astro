@@ -15,7 +15,6 @@
       <stop offset="0" stop-color="var(--globe-shadow)"></stop>
       <stop offset="1" stop-color="var(--globe-shadow)" stop-opacity="0"></stop>
     </radialGradient>
-    <clipPath id="globe-disc"><circle cx="430" cy="430" r="400"></circle></clipPath>
   </defs>
   <ellipse cx="430" cy="856" rx="330" ry="34" fill="url(#globe-ground)"></ellipse>
   <path data-part="arcs-back" class="arcs"></path>
@@ -27,10 +26,6 @@
   <path data-part="land2" class="land" stroke-opacity="1" stroke-width="5"></path>
   <path data-part="arcs" class="arcs"></path>
   <path data-part="flow" class="flow"></path>
-  <g class="on-disc" clip-path="url(#globe-disc)">
-    <path data-part="arcs-disc" class="arcs"></path>
-    <path data-part="flow-disc" class="flow"></path>
-  </g>
   <g data-part="nodes"></g>
   <g data-part="labels" class="labels"></g>
 </svg>
@@ -183,8 +178,6 @@
       const arcPaths = split(arcs);
       part('arcs').setAttribute('d', arcPaths.front);
       part('flow').setAttribute('d', arcPaths.front);
-      part('arcs-disc').setAttribute('d', arcPaths.front);
-      part('flow-disc').setAttribute('d', arcPaths.front);
       part('arcs-back').setAttribute('d', arcPaths.back);
       part('flow-back').setAttribute('d', arcPaths.back);
 
@@ -267,16 +260,6 @@
     animation: globe-flow 6s linear infinite;
   }
 
-  /* Lines need one colour over the page and another over the planet. */
-  .globe .on-disc .arcs {
-    stroke: var(--globe-arc-disc);
-    stroke-opacity: 1;
-  }
-
-  .globe .on-disc .flow {
-    stroke: var(--globe-pulse-disc);
-  }
-
   .globe .node .core {
     fill: var(--globe-node);
     stroke: var(--globe-ink);
@@ -308,11 +291,11 @@
   }
 
   .globe .label-main rect {
-    fill: #fff;
+    fill: var(--globe-label-main);
   }
 
   .globe .label-main text {
-    fill: var(--globe-label);
+    fill: #fff;
   }
 
   @keyframes globe-flow {
