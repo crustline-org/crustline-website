@@ -1,0 +1,94 @@
+---
+import { SITE } from '../data/site';
+
+const columns = [
+  {
+    title: 'Owners',
+    links: [
+      { label: 'First start', href: '/docs/first-start/' },
+      { label: 'Visibility modes', href: '/docs/visibility-modes/' },
+      { label: 'What it does not do', href: '/#limits' },
+    ],
+  },
+  {
+    title: 'Project',
+    links: [
+      { label: 'Documentation', href: '/docs/' },
+      { label: 'Node roles', href: '/docs/node-roles/' },
+      { label: 'Source code', href: SITE.sourceUrl },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="wrap grid">
+    <div class="about">
+      <div class="name">Crustline</div>
+      <p>A community project with no central operator. The specification and the source code are open.</p>
+    </div>
+    {
+      columns.map((column) => (
+        <nav aria-label={column.title}>
+          <div class="title">{column.title}</div>
+          {column.links.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))}
+        </nav>
+      ))
+    }
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--bg-alt);
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+  }
+
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 64px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .about {
+    flex: 2 1 280px;
+  }
+
+  .about p {
+    margin-top: 10px;
+    max-width: 340px;
+    color: var(--muted);
+  }
+
+  .name {
+    font: 600 18px var(--font-head);
+  }
+
+  nav {
+    flex: 1 1 160px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .title {
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--text);
+  }
+</style>

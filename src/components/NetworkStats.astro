@@ -1,0 +1,148 @@
+---
+/**
+ * Live network band: servers, hubs and players online.
+ *
+ * It stays hidden until PUBLIC_STATS_URL is configured and the endpoint answers
+ * with {"servers": number, "hubs": number, "players": number}. The site never
+ * shows placeholder numbers as if they were real.
+ */
+const statsUrl = import.meta.env.PUBLIC_STATS_URL ?? '';
+---
+
+{
+  statsUrl && (
+    <section class="stats" aria-label="Live network" data-stats-url={statsUrl} hidden>
+      <div class="wrap row">
+        <div class="intro">
+          <div class="live">
+            <span class="dot blink" aria-hidden="true" />
+            Live network
+          </div>
+          <p>Counted from public hubs, right now. Player numbers are reported by servers.</p>
+        </div>
+        <div class="stat">
+          <div class="num" data-stat="servers">0</div>
+          <div class="label">Servers online</div>
+          <div class="note">listed on at least one hub</div>
+        </div>
+        <div class="stat">
+          <div class="num" data-stat="hubs">0</div>
+          <div class="label">Independent hubs</div>
+          <div class="note">run by different operators</div>
+        </div>
+        <div class="stat">
+          <div class="num" data-stat="players">0</div>
+          <div class="label">Players right now</div>
+          <div class="note">across all listed servers</div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  const REFRESH_MS = 30_000;
+  const section = document.querySelector<HTMLElement>('[data-stats-url]');
+
+  async function refresh(): Promise<void> {
+    if (!section) return;
+    try {
+      const response = await fetch(section.dataset.statsUrl!, { cache: 'no-store' });
+      if (!response.ok) throw new Error(String(response.status));
+      const stats = await response.json();
+      for (const key of ['servers', 'hubs', 'players']) {
+        if (typeof stats[key] !== 'number') throw new Error(`missing ${key}`);
+      }
+      for (const key of ['servers', 'hubs', 'players']) {
+        section.querySelector(`[data-stat="${key}"]`)!.textContent = stats[key].toLocaleString('en-US');
+      }
+      section.hidden = false;
+    } catch {
+      section.hidden = true;
+    }
+  }
+
+  if (section) {
+    refresh();
+    setInterval(refresh, REFRESH_MS);
+  }
+</script>
+
+<style>
+  .stats {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px 48px;
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+
+  .intro {
+    flex: 1.1 1 240px;
+  }
+
+  .intro p {
+    margin-top: 10px;
+    max-width: 300px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font: 600 13px var(--font-body);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .stat {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+
+  .num {
+    font: 600 52px/1 var(--font-head);
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .label {
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  .note {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  @media (max-width: 760px) {
+    .row {
+      gap: 24px 14px;
+    }
+
+    .stat {
+      flex: 1 1 86px;
+    }
+
+    .num {
+      font-size: 28px;
+    }
+
+    .label {
+      font-size: 13px;
+    }
+
+    .note {
+      display: none;
+    }
+  }
+</style>

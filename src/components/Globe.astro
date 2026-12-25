@@ -1,0 +1,322 @@
+---
+/**
+ * Decorative rotating Earth with nodes and connections between them.
+ * The node positions are illustrative: they are not real servers or hubs.
+ */
+---
+
+<svg class="globe" viewBox="0 0 860 860" aria-hidden="true" data-globe>
+  <defs>
+    <radialGradient id="globe-fill" cx="0.34" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#17305a"></stop>
+      <stop offset="1" stop-color="#0c1830"></stop>
+    </radialGradient>
+  </defs>
+  <circle cx="430" cy="430" r="400" fill="url(#globe-fill)" stroke="var(--line)"></circle>
+  <path data-part="grid" class="grid"></path>
+  <path data-part="land0" class="land" stroke-opacity="0.35" stroke-width="2.4"></path>
+  <path data-part="land1" class="land" stroke-opacity="0.6" stroke-width="3.2"></path>
+  <path data-part="land2" class="land" stroke-opacity="0.85" stroke-width="4"></path>
+  <path data-part="arcs" class="arcs"></path>
+  <path data-part="flow" class="flow"></path>
+  <g data-part="nodes"></g>
+  <g data-part="labels" class="labels"></g>
+</svg>
+
+<script>
+  import data from '../data/globe.json';
+
+  type Vec = [number, number, number];
+
+  const RADIUS = 400;
+  const CENTER = 430;
+  const TILT = (24 * Math.PI) / 180;
+  const START_LONGITUDE = 15;
+  const DEGREES_PER_MS = 0.005; // one turn in about 72 seconds
+  const NS = 'http://www.w3.org/2000/svg';
+  const LABELS: [number, string, number][] = [
+    [0, 'Your server', 98],
+    [12, 'Independent hub', 128],
+    [17, 'Community hub', 122],
+    [5, 'Independent hub', 128],
+    [15, 'Community hub', 122],
+    [20, 'Independent hub', 128],
+  ];
+
+  function toVector(lat: number, lon: number): Vec {
+    const la = (lat * Math.PI) / 180;
+    const lo = ((lon - START_LONGITUDE) * Math.PI) / 180;
+    return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)];
+  }
+
+  function round(n: number): number {
+    return Math.round(n * 10) / 10;
+  }
+
+  function setup(svg: SVGSVGElement): void {
+    const part = (name: string) => svg.querySelector<SVGElement>(`[data-part="${name}"]`)!;
+
+    const land: Vec[] = [];
+    for (let i = 0; i < data.land.length; i += 2) land.push(toVector(data.land[i] / 10, data.land[i + 1] / 10));
+    const nodes: Vec[] = data.nodes.map(([lat, lon]) => toVector(lat, lon));
+
+    // Great-circle arcs between connected nodes, lifted slightly off the surface.
+    const arcs: number[][][] = data.edges.map(([from, to]) => {
+      const a = nodes[from];
+      const b = nodes[to];
+      const angle = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+      const points: number[][] = [];
+      for (let k = 0; k <= 18; k++) {
+        const t = k / 18;
+        const f1 = Math.sin((1 - t) * angle) / Math.sin(angle);
+        const f2 = Math.sin(t * angle) / Math.sin(angle);
+        const lift = 1 + 0.2 * Math.sin(Math.PI * t) * Math.min(1, angle);
+        points.push([f1 * a[0] + f2 * b[0], f1 * a[1] + f2 * b[1], f1 * a[2] + f2 * b[2], lift]);
+      }
+      return points;
+    });
+
+    const grid: number[][][] = [];
+    for (let lon = -180; lon < 180; lon += 30) {
+      const line: number[][] = [];
+      for (let lat = -90; lat <= 90; lat += 6) line.push(toVector(lat, lon));
+      grid.push(line);
+    }
+    for (let lat = -60; lat <= 60; lat += 30) {
+      const line: number[][] = [];
+      for (let lon = -180; lon <= 180; lon += 6) line.push(toVector(lat, lon));
+      grid.push(line);
+    }
+
+    const nodeEls = nodes.map((_, i) => {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', i === 0 ? 'node node-main' : 'node');
+      const ping = document.createElementNS(NS, 'circle');
+      ping.setAttribute('class', 'ping');
+      ping.setAttribute('r', '11');
+      const core = document.createElementNS(NS, 'circle');
+      core.setAttribute('class', 'core');
+      core.setAttribute('r', '5');
+      g.append(ping, core);
+      part('nodes').append(g);
+      return g;
+    });
+
+    const labelEls = LABELS.map(([index, text, width]) => {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', index === 0 ? 'label label-main' : 'label');
+      const rect = document.createElementNS(NS, 'rect');
+      rect.setAttribute('width', String(width));
+      rect.setAttribute('height', '28');
+      rect.setAttribute('rx', '6');
+      const label = document.createElementNS(NS, 'text');
+      label.setAttribute('x', '12');
+      label.setAttribute('y', '19');
+      label.textContent = text;
+      g.append(rect, label);
+      part('labels').append(g);
+      return { g, index };
+    });
+
+    const cosTilt = Math.cos(TILT);
+    const sinTilt = Math.sin(TILT);
+
+    function draw(angleDeg: number): void {
+      const angle = (angleDeg * Math.PI) / 180;
+      const ca = Math.cos(angle);
+      const sa = Math.sin(angle);
+      const project = (v: number[]): Vec => {
+        const x = v[0] * ca + v[2] * sa;
+        const z = -v[0] * sa + v[2] * ca;
+        return [x, v[1] * cosTilt - z * sinTilt, v[1] * sinTilt + z * cosTilt];
+      };
+      const sx = (p: Vec, m = 1) => round(CENTER + RADIUS * m * p[0]);
+      const sy = (p: Vec, m = 1) => round(CENTER - RADIUS * m * p[1]);
+
+      const bands = ['', '', ''];
+      for (const point of land) {
+        const p = project(point);
+        if (p[2] <= 0.03) continue;
+        bands[p[2] > 0.7 ? 2 : p[2] > 0.35 ? 1 : 0] += `M${sx(p)} ${sy(p)}h0`;
+      }
+      bands.forEach((d, i) => part(`land${i}`).setAttribute('d', d));
+
+      const lines = (set: number[][][], lifted: boolean): string => {
+        let d = '';
+        for (const line of set) {
+          let open = false;
+          for (const q of line) {
+            const p = project(q);
+            const m = lifted ? q[3] : 1;
+            if (p[2] > 0) {
+              d += `${open ? 'L' : 'M'}${sx(p, m)} ${sy(p, m)}`;
+              open = true;
+            } else {
+              open = false;
+            }
+          }
+        }
+        return d;
+      };
+      part('grid').setAttribute('d', lines(grid, false));
+      const arcPath = lines(arcs, true);
+      part('arcs').setAttribute('d', arcPath);
+      part('flow').setAttribute('d', arcPath);
+
+      const positions = nodes.map((node, i) => {
+        const p = project(node);
+        const opacity = p[2] > 0.15 ? 1 : p[2] > 0 ? p[2] / 0.15 : 0;
+        nodeEls[i].style.transform = `translate(${sx(p)}px, ${sy(p)}px)`;
+        nodeEls[i].style.opacity = String(round(opacity));
+        return { x: sx(p), y: sy(p), depth: p[2] };
+      });
+      for (const { g, index } of labelEls) {
+        const pos = positions[index];
+        g.style.transform = `translate(${pos.x + 16}px, ${pos.y - 14}px) scale(1.4)`;
+        g.style.opacity = pos.depth > 0.5 && pos.x < 640 ? '1' : '0';
+      }
+    }
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let angle = 0;
+    let last = 0;
+    let visible = true;
+    draw(angle);
+
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+    }).observe(svg);
+
+    function tick(time: number): void {
+      requestAnimationFrame(tick);
+      if (reduced.matches || !visible || document.hidden) {
+        last = 0;
+        return;
+      }
+      if (time - last < 33) return;
+      const delta = last ? Math.min(100, time - last) : 33;
+      last = time;
+      angle = (angle + delta * DEGREES_PER_MS) % 360;
+      draw(angle);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  document.querySelectorAll<SVGSVGElement>('svg[data-globe]').forEach(setup);
+</script>
+
+<style is:global>
+  .globe {
+    display: block;
+    width: 100%;
+    height: auto;
+    animation: globe-drift 9s ease-in-out infinite alternate;
+  }
+
+  .globe path {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  .globe .grid {
+    stroke: var(--text);
+    stroke-opacity: 0.1;
+  }
+
+  .globe .land,
+  .globe .arcs {
+    stroke: var(--accent);
+  }
+
+  .globe .arcs {
+    stroke-width: 1.3;
+    stroke-opacity: 0.6;
+  }
+
+  .globe .flow {
+    stroke: #dcebff;
+    stroke-width: 3.2;
+    stroke-dasharray: 9 170;
+    animation: globe-flow 6s linear infinite;
+  }
+
+  .globe .node .core {
+    fill: var(--surface);
+    stroke: var(--accent);
+    stroke-width: 2.5;
+  }
+
+  .globe .node-main .core {
+    fill: #fff;
+    r: 8px;
+  }
+
+  .globe .ping {
+    fill: none;
+    stroke: var(--accent);
+    animation: globe-ping 2.6s ease-out infinite;
+  }
+
+  .globe .label {
+    transition: opacity 0.5s;
+  }
+
+  .globe .label rect {
+    fill: var(--surface);
+    stroke: var(--line);
+  }
+
+  .globe .label text {
+    fill: var(--text);
+    font: 600 13px var(--font-body);
+  }
+
+  .globe .label-main rect {
+    fill: var(--accent);
+    stroke: var(--accent);
+  }
+
+  .globe .label-main text {
+    fill: var(--on-accent);
+  }
+
+  @keyframes globe-flow {
+    to {
+      stroke-dashoffset: -179;
+    }
+  }
+
+  @keyframes globe-ping {
+    from {
+      r: 6px;
+      stroke-opacity: 0.8;
+    }
+    to {
+      r: 26px;
+      stroke-opacity: 0;
+    }
+  }
+
+  @keyframes globe-drift {
+    from {
+      transform: translateY(-6px);
+    }
+    to {
+      transform: translateY(8px);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .globe .labels {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .globe,
+    .globe .flow,
+    .globe .ping {
+      animation: none;
+    }
+  }
+</style>

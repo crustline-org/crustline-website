@@ -1,0 +1,808 @@
+---
+import Base from '../layouts/Base.astro';
+import Globe from '../components/Globe.astro';
+import NetworkStats from '../components/NetworkStats.astro';
+
+const guarantees = [
+  {
+    title: 'Open specification',
+    text: 'Anyone can read it and build a compatible hub or client.',
+    icon: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
+  },
+  {
+    title: 'Signed updates',
+    text: 'Every release is verified before it installs. You choose when.',
+    icon: '<path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2.5 2.5L15.5 10"/>',
+  },
+  {
+    title: 'Keys stay with you',
+    text: 'Your server identity is created locally and never leaves your machine.',
+    icon: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
+  },
+  {
+    title: 'No central operator',
+    text: 'No hub owns the network, so no hub can remove you from it.',
+    icon: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M11 7.2L6.2 15.8M13 7.2l4.8 8.6M7.5 18h9"/>',
+  },
+];
+
+const comparison = [
+  ['Who can remove your listing', 'The list operator, at any time', 'No single hub. The others keep showing you'],
+  ['If the operator shuts down', 'Your server disappears from search', 'Hubs are interchangeable and anyone can run one'],
+  ['Accounts and bans', 'Often tied to the operator’s accounts', 'Stored on your machine, under your rules'],
+  ['Moving to a new host or address', 'Often means starting a new listing', 'Same identity key, so players find you again'],
+  ['Your engine and launcher', 'Tied to one platform', 'Stay exactly as they are'],
+];
+
+const steps = [
+  {
+    title: 'Start the node',
+    text: 'It runs next to your game server. The setup wizard creates your server identity on your machine and needs no account, email or website.',
+    pills: ['No account', 'No email', 'No website'],
+  },
+  {
+    title: 'Choose who can see you',
+    text: 'Go public in the catalog, or stay private and invite only. The local panel shows whether players can reach you.',
+    pills: ['Public', 'Private'],
+  },
+  {
+    title: 'Share your invite',
+    text: 'You get a link and a QR code. Players join from any hub, from a saved server or straight from the link.',
+    pills: ['Invite link', 'QR code', 'Any hub'],
+  },
+];
+
+const limits = [
+  {
+    title: 'It does not hide a public address',
+    text: 'In Public mode everyone can learn your server address. Choose Private if that matters to you.',
+  },
+  {
+    title: 'It does not stop network floods',
+    text: 'Protection against large attacks on your address still comes from your hosting provider.',
+  },
+  {
+    title: 'It does not run your game',
+    text: 'Gameplay, synchronisation and mods stay with your engine. Crustline handles discovery and sign-in.',
+  },
+];
+
+const faq = [
+  {
+    q: 'What if the original developers disappear?',
+    a: 'The network keeps working. Nothing in the trust path depends on servers run by the project, and the specification is open for anyone to continue.',
+  },
+  {
+    q: 'Do I have to leave my current hub or launcher?',
+    a: 'No. One server can be listed on several independent hubs at the same time, alongside everything you use today.',
+  },
+  {
+    q: 'Can one hub ban my server everywhere?',
+    a: 'No. A hub decides only what it shows itself. Each player’s client works out reputation from signed statements, and there is no global score.',
+  },
+];
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="badge"><span class="dot blink" aria-hidden="true"></span>Open protocol for game server discovery</div>
+        <h1 class="rise">Your server.<br />Your players.<br />Nobody’s permission.</h1>
+        <p class="lead rise">
+          List your game server on many independent hubs at once. No platform can delist you or shut your community
+          down, and you keep your engine, your launcher and your player base.
+        </p>
+        <div class="actions rise">
+          <a class="btn btn-primary" href="/docs/first-start/">List your server</a>
+          <a class="btn btn-ghost" href="#compare">See what changes for you</a>
+        </div>
+        <p class="note">No account. No listing approval. Runs beside the launcher you use today.</p>
+      </div>
+      <div class="hero-globe"><Globe /></div>
+    </div>
+  </section>
+
+  <NetworkStats />
+
+  <section class="wrap block" id="trust">
+    <div class="kicker">Why owners trust it</div>
+    <h2 class="h2">You never have to take our word for it.</h2>
+    <div class="guarantees">
+      {
+        guarantees.map((item) => (
+          <div class="card lift guarantee">
+            <span class="tile" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" set:html={item.icon} />
+            </span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap block" id="compare">
+    <div class="kicker">What changes for you</div>
+    <h2 class="h2">You run the server. You should own everything around it.</h2>
+    <div class="card compare">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Question</span></th>
+            <th scope="col">A single central server list</th>
+            <th scope="col" class="ours">Crustline</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            comparison.map(([question, central, ours]) => (
+              <tr>
+                <th scope="row">{question}</th>
+                <td data-label="Central list">
+                  <span class="cell">
+                    <svg class="mark" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M3 3l8 8M11 3l-8 8" /></svg>
+                    <span>{central}</span>
+                  </span>
+                </td>
+                <td class="ours" data-label="Crustline">
+                  <span class="cell">
+                    <svg class="mark ok" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14"><path d="M2.5 7.5l3 3 6-7" /></svg>
+                    <span>{ours}</span>
+                  </span>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band" id="steps">
+    <div class="wrap block">
+      <div class="kicker">Getting listed</div>
+      <h2 class="h2">Three steps to your first player</h2>
+      <div class="steps-grid">
+        <ol class="steps">
+          {
+            steps.map((step, index) => (
+              <li>
+                <span class="num" aria-hidden="true">{index + 1}</span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                  <div class="pills">
+                    {step.pills.map((pill, i) => (
+                      <span class={index === 1 && i === 0 ? 'pill pill-on' : 'pill'}>{pill}</span>
+                    ))}
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <figure class="card lift panel">
+          <figcaption>Example of the local panel</figcaption>
+          <div class="panel-head">
+            <div>
+              <div class="panel-sub">Your server</div>
+              <div class="panel-name">Driftline Roleplay</div>
+            </div>
+            <span class="status">Listed</span>
+          </div>
+          <dl>
+            <div><dt>Server identity</dt><dd><code>crst1q8f4…k2m9</code></dd></div>
+            <div><dt>Identity key</dt><dd>Stored on this machine</dd></div>
+            <div><dt>Accounts and bans</dt><dd>Stored on this machine</dd></div>
+            <div><dt>Updates</dt><dd>Signed · stable channel</dd></div>
+          </dl>
+          <div class="panel-label">Hubs showing your server</div>
+          <ul>
+            <li><code>hub.northwind.example</code><span class="good">Reachable</span></li>
+            <li><code>hub.kestrel.example</code><span class="good">Reachable</span></li>
+            <li><code>community-hub.example</code><span class="good">Reachable</span></li>
+            <li><code>hub.oldmill.example</code><span class="warn">No answer</span></li>
+          </ul>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="limits">
+    <div class="kicker">Plain facts</div>
+    <h2 class="h2">What Crustline does not do</h2>
+    <p class="sub">You should know the limits before you rely on it.</p>
+    <div class="limits">
+      {
+        limits.map((item) => (
+          <div class="card lift limit">
+            <span class="tile warn-tile" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7.5" /><path d="M6.5 10h7" /></svg>
+            </span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="kicker faq-kicker">Questions owners ask</div>
+    <div class="card faq">
+      {
+        faq.map((item) => (
+          <div class="qa">
+            <h3>{item.q}</h3>
+            <p>{item.a}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="cta">
+      <div>
+        <h2>Ready to list your server?</h2>
+        <p>Setup is a short wizard. You can leave at any time and take your players and bans with you.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="/docs/first-start/">List your server</a>
+        <a class="btn btn-ghost" href="/docs/">Read the docs</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .block {
+    padding-top: var(--section);
+    padding-bottom: var(--section);
+  }
+
+  #trust {
+    padding-bottom: 0;
+  }
+
+  /* Hero */
+  .hero {
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center top;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 32px;
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  h1 {
+    margin-top: 24px;
+    font-size: clamp(40px, 5.2vw, 66px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    animation-delay: 0.08s;
+  }
+
+  .lead {
+    margin-top: 26px;
+    max-width: 540px;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--muted);
+    animation-delay: 0.18s;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero .actions {
+    margin-top: 34px;
+    animation-delay: 0.28s;
+  }
+
+  .note {
+    margin-top: 22px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .hero-globe {
+    max-width: 590px;
+    width: 100%;
+    justify-self: end;
+  }
+
+  /* Guarantees */
+  .guarantees {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  .guarantee {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px 24px;
+  }
+
+  .tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 10px;
+    background: var(--highlight);
+    color: var(--accent);
+  }
+
+  .guarantee h3 {
+    font: 600 17px var(--font-body);
+  }
+
+  .guarantee p {
+    margin-top: 4px;
+    color: var(--muted);
+  }
+
+  /* Comparison table */
+  .compare {
+    margin-top: 40px;
+    overflow: hidden;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  th,
+  td {
+    padding: 18px 24px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+
+  thead th {
+    background: var(--bg-alt);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  thead th:first-child {
+    width: 28%;
+  }
+
+  tbody th {
+    font-weight: 600;
+  }
+
+  td {
+    color: var(--muted);
+  }
+
+  .ours {
+    background: var(--highlight);
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  thead .ours {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .cell {
+    display: flex;
+    gap: 10px;
+  }
+
+  .mark {
+    flex: none;
+    margin-top: 5px;
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.7;
+  }
+
+  .mark.ok {
+    stroke: var(--ok);
+    stroke-width: 2;
+    opacity: 1;
+  }
+
+  /* Steps */
+  .band {
+    background: var(--bg-alt);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 48px 64px;
+    align-items: start;
+    margin-top: 44px;
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .steps li {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    padding-bottom: 32px;
+  }
+
+  .steps li:last-child {
+    padding-bottom: 0;
+  }
+
+  .steps li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 22px;
+    top: 52px;
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+
+  .num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: var(--highlight);
+    color: var(--accent);
+    font: 600 16px var(--font-mono);
+  }
+
+  .steps h3 {
+    margin-top: 8px;
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .steps p {
+    margin-top: 6px;
+    color: var(--muted);
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .panel {
+    margin: 0;
+    padding: 26px 28px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  }
+
+  .panel figcaption {
+    font: 600 12px var(--font-body);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .panel-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .panel-name {
+    font: 600 22px var(--font-head);
+  }
+
+  .status {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .panel dl {
+    margin: 18px 0 0;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .panel dl div,
+  .panel li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 9px 0;
+    font-size: 14px;
+  }
+
+  .panel dt {
+    color: var(--muted);
+  }
+
+  .panel dd {
+    margin: 0;
+    font-weight: 500;
+    text-align: right;
+  }
+
+  .panel-label {
+    margin-top: 14px;
+    padding-bottom: 8px;
+    font: 600 13px var(--font-body);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .panel ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .panel li {
+    border-top: 1px solid var(--line);
+    padding: 10px 0;
+  }
+
+  .good {
+    color: var(--ok);
+    font-weight: 500;
+  }
+
+  .warn {
+    color: var(--warn);
+    font-weight: 500;
+  }
+
+  /* Limits, FAQ and call to action */
+  .sub {
+    margin-top: 14px;
+    max-width: 640px;
+    font-size: 18px;
+    color: var(--muted);
+  }
+
+  .limits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 36px;
+  }
+
+  .limit {
+    padding: 26px 28px;
+    border-top: 3px solid var(--warn);
+  }
+
+  .warn-tile {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 16px;
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+
+  .limit h3 {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+
+  .limit p {
+    margin-top: 8px;
+    color: var(--muted);
+  }
+
+  .faq-kicker {
+    margin-top: var(--section);
+  }
+
+  .faq {
+    margin-top: 24px;
+    padding: 4px 32px;
+  }
+
+  .qa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 8px 40px;
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .qa:first-child {
+    border-top: 0;
+  }
+
+  .qa h3 {
+    font-size: 19px;
+    line-height: 1.35;
+  }
+
+  .qa p {
+    color: var(--muted);
+  }
+
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    margin-top: var(--section);
+    padding: 52px 56px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background:
+      radial-gradient(620px 260px at 88% 0%, rgba(91, 155, 219, 0.24), transparent 70%),
+      var(--surface);
+  }
+
+  .cta > div:first-child {
+    flex: 1 1 440px;
+  }
+
+  .cta h2 {
+    font-size: 34px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .cta p {
+    margin-top: 12px;
+    font-size: 18px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid,
+    .steps-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-grid {
+      padding-top: 48px;
+      padding-bottom: 40px;
+    }
+
+    .hero-globe {
+      max-width: 360px;
+      justify-self: center;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .lead {
+      font-size: 17px;
+    }
+
+    /* The comparison table turns into stacked cards. */
+    table,
+    tbody,
+    tr,
+    th,
+    td {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    tbody th,
+    td {
+      padding: 4px 0;
+      border: 0;
+      background: none;
+    }
+
+    td::before {
+      content: attr(data-label);
+      display: block;
+      margin-top: 10px;
+      font: 600 11px var(--font-body);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    td.ours::before {
+      color: var(--accent);
+    }
+
+    .faq {
+      padding: 4px 20px;
+    }
+
+    .qa {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cta {
+      padding: 32px 24px;
+    }
+
+    .cta h2 {
+      font-size: 28px;
+    }
+  }
+</style>
