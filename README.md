@@ -6,7 +6,7 @@ The public website and documentation for **Crustline**, an open protocol and ref
 | --- | --- |
 | Framework | [Astro](https://astro.build) (static output, no client framework) |
 | Pages | Home page and documentation |
-| Style | White ground with one brand blue, plus a dark theme behind the switch in the header |
+| Style | Soft light ground with one muted brand blue, plus a dark theme behind the switch in the header |
 | Requirements | Node.js 22 or newer |
 
 ## Getting started
