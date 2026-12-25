@@ -15,6 +15,10 @@
   --ok-bg: #12301f;
   --warn: #f0c36b;
   --warn-bg: #2e2410;
+  --globe-from: #17305a;
+  --globe-to: #0c1830;
+  --globe-pulse: #dcebff;
+  --glow: rgba(91, 155, 219, 0.24);
 
   --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-head: 'Inter Tight', Inter, system-ui, sans-serif;
