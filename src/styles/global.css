@@ -1,41 +1,78 @@
-/* Crustline design tokens and shared styles. Dark theme is the only theme for now. */
+/* Crustline design tokens and shared styles. White is the ground, blue is the one brand colour. */
 :root {
-  --bg: #0a1426;
-  --bg-alt: #0d1a30;
-  --surface: #111f38;
-  --line: #213352;
-  --line-strong: #3a4e72;
-  --text: #eef2f8;
-  --muted: #a4b2c8;
-  --accent: #5b9bdb;
-  --accent-hover: #9cc4ee;
-  --on-accent: #0a1426;
-  --highlight: #15294a;
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --bg-alt: #f4f5f7;
+  --surface: #ffffff;
+  --line: #dfe2e8;
+  --line-strong: #b4bac6;
+  --text: #0d1320;
+  --muted: #535c6b;
+  --accent: #1550cc;
+  --accent-hover: #0f3e9f;
+  --on-accent: #ffffff;
+  --highlight: #e8effc;
+  --ok: #14764a;
+  --ok-bg: #e2f4ea;
+  --warn: #8a5a00;
+  --warn-bg: #fdf3dc;
+
+  /* Solid blue fields: the Crustline column and the closing band. The same in both themes. */
+  --field: #1550cc;
+  --field-line: #3b6fdb;
+  --on-field: #ffffff;
+  --on-field-muted: #dbe6fd;
+
+  /* The planet is white in both themes and drawn in blue ink. */
+  --globe-from: #ffffff;
+  --globe-to: #c9d6ee;
+  --globe-edge: #aabfe4;
+  --globe-ink: #1550cc;
+  --globe-arc: #1550cc;
+  --globe-pulse: #061c4d;
+  --globe-shadow: rgba(13, 34, 84, 0.16);
+
+  --font-body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: var(--font-body);
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --radius: 10px;
+  --wrap: 1304px;
+  --gutter: 32px;
+  --section: 120px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0b0c0e;
+  --bg-alt: #121316;
+  --surface: #17181c;
+  --line: #2a2c32;
+  --line-strong: #50545e;
+  --text: #ffffff;
+  --muted: #a9adb7;
+  --accent: #82acff;
+  --accent-hover: #abc7ff;
+  --on-accent: #08142e;
+  --highlight: #1b2233;
   --ok: #6fd6a0;
   --ok-bg: #12301f;
   --warn: #f0c36b;
   --warn-bg: #2e2410;
-  --globe-from: #17305a;
-  --globe-to: #0c1830;
-  --globe-pulse: #dcebff;
-  --glow: rgba(91, 155, 219, 0.24);
 
-  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-head: 'Inter Tight', Inter, system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-
-  --radius: 10px;
-  --wrap: 1120px;
-  --gutter: 32px;
-  --section: 96px;
-
-  color-scheme: dark;
+  --globe-to: #b4c5e6;
+  --globe-edge: #ffffff;
+  --globe-arc: #7fa5f2;
+  --globe-pulse: #1f66ff;
+  --globe-shadow: transparent;
 }
 
 @media (max-width: 760px) {
   :root {
     --gutter: 20px;
-    --section: 56px;
+    --section: 72px;
   }
 }
 
@@ -55,15 +92,15 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.55;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-head);
-  font-weight: 600;
+  font-weight: 700;
   margin: 0;
 }
 
@@ -121,24 +158,18 @@ pre {
 }
 
 .kicker {
-  font: 600 13px var(--font-body);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 17px;
+  font-weight: 600;
   color: var(--accent);
 }
 
 .h2 {
   margin-top: 12px;
-  font-size: 38px;
-  line-height: 1.12;
-  letter-spacing: -0.022em;
-  max-width: 760px;
-}
-
-@media (max-width: 760px) {
-  .h2 {
-    font-size: 28px;
-  }
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  max-width: 17em;
+  text-wrap: balance;
 }
 
 .btn {
@@ -165,8 +196,8 @@ pre {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--field);
+  color: var(--on-field);
 }
 
 .btn-primary:hover {
@@ -175,7 +206,7 @@ pre {
 }
 
 .btn-ghost {
-  background: var(--surface);
+  background: transparent;
   color: var(--text);
   border-color: var(--line-strong);
 }
@@ -189,14 +220,6 @@ pre {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-}
-
-.lift {
-  transition: transform 0.18s ease;
-}
-
-.lift:hover {
-  transform: translateY(-3px);
 }
 
 .pill {
@@ -254,9 +277,5 @@ pre {
   .blink,
   .rise {
     animation: none;
-  }
-
-  .lift:hover {
-    transform: none;
   }
 }

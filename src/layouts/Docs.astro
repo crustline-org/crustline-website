@@ -89,7 +89,7 @@ const toc = headings.filter((heading) => heading.depth === 2);
   .docs {
     display: grid;
     grid-template-columns: 256px minmax(0, 1fr) 220px;
-    max-width: 1360px;
+    max-width: var(--wrap);
     margin: 0 auto;
   }
 
@@ -100,9 +100,7 @@ const toc = headings.filter((heading) => heading.depth === 2);
   .group-title {
     margin: 22px 0 6px;
     padding: 0 12px;
-    font: 600 12px var(--font-body);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font: 600 14px var(--font-body);
     color: var(--muted);
   }
 
@@ -223,6 +221,12 @@ const toc = headings.filter((heading) => heading.depth === 2);
     overflow-x: auto;
     font-size: 14px;
     line-height: 1.8;
+  }
+
+  :global([data-theme='dark'] .prose .astro-code),
+  :global([data-theme='dark'] .prose .astro-code span) {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
   }
 
   .prose :global(pre code) {
