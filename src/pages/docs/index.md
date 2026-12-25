@@ -19,8 +19,8 @@ The goal is a network that keeps working even if the original developers and all
 
 ## What it does not do
 
-- It does not hide a public address. In Public mode everyone can learn where your server is.
-- It does not stop network floods. Protection against large attacks still comes from your hosting provider.
+- It does not hide your address by itself. In Public mode everyone can learn where your server is. To hide it, choose [Protected mode](/docs/visibility-modes/) and a relay.
+- It does not stop network floods. A relay takes them in place of your server but can be overwhelmed too. Protection against large attacks still comes from your hosting provider.
 - It does not run your game.
 
 ## Where to go next
