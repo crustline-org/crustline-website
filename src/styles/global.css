@@ -1,41 +1,87 @@
-/* Crustline design tokens and shared styles. Dark theme is the only theme for now. */
+/* Crustline design tokens and shared styles. A soft light ground and one muted blue, close to the logo. */
 :root {
-  --bg: #0a1426;
-  --bg-alt: #0d1a30;
-  --surface: #111f38;
-  --line: #213352;
-  --line-strong: #3a4e72;
-  --text: #eef2f8;
-  --muted: #a4b2c8;
-  --accent: #5b9bdb;
-  --accent-hover: #9cc4ee;
-  --on-accent: #0a1426;
-  --highlight: #15294a;
-  --ok: #6fd6a0;
-  --ok-bg: #12301f;
-  --warn: #f0c36b;
-  --warn-bg: #2e2410;
-  --globe-from: #17305a;
-  --globe-to: #0c1830;
-  --globe-pulse: #dcebff;
-  --glow: rgba(91, 155, 219, 0.24);
+  color-scheme: light;
 
-  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-head: 'Inter Tight', Inter, system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --bg: #eceff4;
+  --bg-alt: #e1e6ee;
+  --surface: #f7f8fa;
+  --line: #cdd4df;
+  --line-strong: #9aa5b8;
+  --text: #142033;
+  --muted: #4b566a;
+  --accent: #2b568f;
+  --accent-hover: #1f4170;
+  --on-accent: #ffffff;
+  --highlight: #d5dfed;
+  --ok: #1a6b46;
+  --ok-bg: #d3e9dd;
+  --warn: #7a5000;
+  --warn-bg: #f6ebd2;
+
+  /* Solid blue fields: the Crustline column and the closing band. The same in both themes. */
+  --field: #2e5a94;
+  --field-hover: #244a7d;
+  --field-line: #4c75aa;
+  --on-field: #ffffff;
+  --on-field-muted: #d3e0f0;
+
+  /* The planet is a blue from the logo, lighter in the light theme. Lines have separate colours over the page and over the disc. */
+  --globe-from: #5380be;
+  --globe-to: #274a80;
+  --globe-air: #86a9d8;
+  --globe-halo: 0.32;
+  --globe-ink: #eaf1fa;
+  --globe-arc: #4a76b0;
+  --globe-pulse: #12284b;
+  --globe-arc-disc: #b4cbe9;
+  --globe-pulse-disc: #ffffff;
+  --globe-node: #12284b;
+  --globe-main: #ffffff;
+  --globe-label: #17305a;
+
+  --font-body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: var(--font-body);
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --radius: 10px;
-  --wrap: 1120px;
+  --wrap: 1304px;
   --gutter: 32px;
-  --section: 96px;
+  --section: 120px;
+}
 
+:root[data-theme='dark'] {
   color-scheme: dark;
+
+  --bg: #1e2634;
+  --bg-alt: #252e3e;
+  --surface: #2b3547;
+  --line: #3a465b;
+  --line-strong: #65738c;
+  --text: #ffffff;
+  --muted: #b9c2d1;
+  --accent: #9dbbe2;
+  --accent-hover: #c0d4ee;
+  --on-accent: #08142e;
+  --highlight: #2f4168;
+  --ok: #6fd6a0;
+  --ok-bg: #1c4636;
+  --warn: #f0c36b;
+  --warn-bg: #453a22;
+
+  --globe-ink: #d3dfef;
+  --globe-arc-disc: #86a9d8;
+  --globe-label: #2e5a94;
+  --globe-from: #3a6199;
+  --globe-to: #15264a;
+  --globe-halo: 0.26;
+  --globe-arc: #7d9fcd;
+  --globe-pulse: #ffffff;
 }
 
 @media (max-width: 760px) {
   :root {
     --gutter: 20px;
-    --section: 56px;
+    --section: 72px;
   }
 }
 
@@ -55,15 +101,15 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.6;
+  font-size: 17px;
+  line-height: 1.55;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-head);
-  font-weight: 600;
+  font-weight: 700;
   margin: 0;
 }
 
@@ -121,24 +167,18 @@ pre {
 }
 
 .kicker {
-  font: 600 13px var(--font-body);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 17px;
+  font-weight: 600;
   color: var(--accent);
 }
 
 .h2 {
   margin-top: 12px;
-  font-size: 38px;
-  line-height: 1.12;
-  letter-spacing: -0.022em;
-  max-width: 760px;
-}
-
-@media (max-width: 760px) {
-  .h2 {
-    font-size: 28px;
-  }
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  max-width: 17em;
+  text-wrap: balance;
 }
 
 .btn {
@@ -165,17 +205,17 @@ pre {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--field);
+  color: var(--on-field);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
-  color: var(--on-accent);
+  background: var(--field-hover);
+  color: var(--on-field);
 }
 
 .btn-ghost {
-  background: var(--surface);
+  background: transparent;
   color: var(--text);
   border-color: var(--line-strong);
 }
@@ -189,14 +229,6 @@ pre {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-}
-
-.lift {
-  transition: transform 0.18s ease;
-}
-
-.lift:hover {
-  transform: translateY(-3px);
 }
 
 .pill {
@@ -254,9 +286,5 @@ pre {
   .blink,
   .rise {
     animation: none;
-  }
-
-  .lift:hover {
-    transform: none;
   }
 }

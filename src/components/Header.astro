@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo-dark.png';
+import logoDark from '../assets/logo-dark.png';
+import logoLight from '../assets/logo-light.png';
 import { MAIN_NAV } from '../data/site';
 
 const path = Astro.url.pathname;
@@ -9,7 +10,8 @@ const path = Astro.url.pathname;
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Crustline home">
-      <Image src={logo} alt="Crustline" width={167} height={32} loading="eager" />
+      <Image class="on-light" src={logoLight} alt="" width={167} height={32} loading="eager" />
+      <Image class="on-dark" src={logoDark} alt="" width={167} height={32} loading="eager" />
     </a>
     <nav class="links" aria-label="Main">
       {
@@ -20,22 +22,45 @@ const path = Astro.url.pathname;
         ))
       }
     </nav>
+    <button class="theme" type="button" aria-label="Dark theme" aria-pressed="false" data-theme-toggle>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
+        <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.7"></circle>
+        <path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"></path>
+      </svg>
+    </button>
     <a class="btn btn-small btn-primary" href="/docs/first-start/">List your server</a>
   </div>
 </header>
 
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
+  const sync = () => toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+
+  toggle.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = theme;
+    sync();
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // The choice then lasts for this page only.
+    }
+  });
+  sync();
+</script>
+
 <style>
   .site-header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
+    background: var(--bg);
   }
 
   .bar {
     display: flex;
     align-items: center;
     gap: 12px 28px;
-    padding-top: 12px;
-    padding-bottom: 12px;
+    padding-top: 18px;
+    padding-bottom: 18px;
   }
 
   .brand {
@@ -43,11 +68,40 @@ const path = Astro.url.pathname;
     margin-right: auto;
   }
 
+  .on-dark,
+  :global([data-theme='dark']) .on-light {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .on-dark {
+    display: block;
+  }
+
+  .theme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -14px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .theme:hover {
+    color: var(--text);
+  }
+
   .links {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 28px;
-    font-size: 15px;
+    font-size: 16px;
+    font-weight: 500;
   }
 
   .links a {
@@ -71,8 +125,22 @@ const path = Astro.url.pathname;
 
   @media (max-width: 420px) {
     .brand :global(img) {
-      width: 125px;
+      width: 112px;
       height: auto;
+    }
+
+    .bar {
+      gap: 8px 12px;
+    }
+
+    .theme {
+      width: 32px;
+      margin-right: 0;
+    }
+
+    .btn {
+      padding: 0 12px;
+      font-size: 14px;
     }
   }
 </style>

@@ -70,8 +70,7 @@ const statsUrl = import.meta.env.PUBLIC_STATS_URL ?? '';
 
 <style>
   .stats {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
+    border-top: 1px solid var(--line);
   }
 
   .row {
@@ -98,9 +97,7 @@ const statsUrl = import.meta.env.PUBLIC_STATS_URL ?? '';
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font: 600 13px var(--font-body);
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
+    font-weight: 600;
   }
 
   .stat {

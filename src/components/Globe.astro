@@ -11,14 +11,34 @@
       <stop offset="0" stop-color="var(--globe-from)"></stop>
       <stop offset="1" stop-color="var(--globe-to)"></stop>
     </radialGradient>
+    <radialGradient id="globe-rim" cx="0.54" cy="0.56" r="0.56">
+      <stop offset="0.74" stop-color="var(--globe-air)" stop-opacity="0"></stop>
+      <stop offset="0.92" stop-color="var(--globe-air)" stop-opacity="0.2"></stop>
+      <stop offset="1" stop-color="var(--globe-air)" stop-opacity="0.65"></stop>
+    </radialGradient>
+    <radialGradient id="globe-halo">
+      <stop offset="0.79" stop-color="var(--globe-air)" stop-opacity="1"></stop>
+      <stop offset="0.85" stop-color="var(--globe-air)" stop-opacity="0.5"></stop>
+      <stop offset="0.92" stop-color="var(--globe-air)" stop-opacity="0.15"></stop>
+      <stop offset="1" stop-color="var(--globe-air)" stop-opacity="0"></stop>
+    </radialGradient>
+    <clipPath id="globe-disc"><circle cx="430" cy="430" r="400"></circle></clipPath>
   </defs>
-  <circle cx="430" cy="430" r="400" fill="url(#globe-fill)" stroke="var(--line)"></circle>
+  <circle cx="430" cy="430" r="505" fill="url(#globe-halo)" class="halo"></circle>
+  <path data-part="arcs-back" class="arcs"></path>
+  <path data-part="flow-back" class="flow"></path>
+  <circle cx="430" cy="430" r="400" fill="url(#globe-fill)"></circle>
+  <circle cx="430" cy="430" r="400" fill="url(#globe-rim)"></circle>
   <path data-part="grid" class="grid"></path>
-  <path data-part="land0" class="land" stroke-opacity="0.35" stroke-width="2.4"></path>
-  <path data-part="land1" class="land" stroke-opacity="0.6" stroke-width="3.2"></path>
-  <path data-part="land2" class="land" stroke-opacity="0.85" stroke-width="4"></path>
+  <path data-part="land0" class="land" stroke-opacity="0.45" stroke-width="3"></path>
+  <path data-part="land1" class="land" stroke-opacity="0.75" stroke-width="4"></path>
+  <path data-part="land2" class="land" stroke-opacity="1" stroke-width="5"></path>
   <path data-part="arcs" class="arcs"></path>
   <path data-part="flow" class="flow"></path>
+  <g class="on-disc" clip-path="url(#globe-disc)">
+    <path data-part="arcs-disc" class="arcs"></path>
+    <path data-part="flow-disc" class="flow"></path>
+  </g>
   <g data-part="nodes"></g>
   <g data-part="labels" class="labels"></g>
 </svg>
@@ -141,29 +161,40 @@
       }
       bands.forEach((d, i) => part(`land${i}`).setAttribute('d', d));
 
-      const lines = (set: number[][][], lifted: boolean): string => {
-        let d = '';
+      // Splits every line where it crosses to the far side of the planet. The far half of an arc is
+      // drawn underneath the opaque disc, so the planet itself hides it and no line ends in mid-air.
+      const split = (set: number[][][]): { front: string; back: string } => {
+        const paths = { front: '', back: '' };
         for (const line of set) {
-          let open = false;
+          let previous: { x: number; y: number; z: number } | undefined;
           for (const q of line) {
             const p = project(q);
-            const m = lifted ? q[3] : 1;
-            // A point is hidden only when the sphere itself covers it: an arc that is lifted
-            // past the outline stays visible until it passes behind the disc.
-            if (p[2] > 0 || m * Math.hypot(p[0], p[1]) > 1) {
-              d += `${open ? 'L' : 'M'}${sx(p, m)} ${sy(p, m)}`;
-              open = true;
+            const point = { x: sx(p, q[3]), y: sy(p, q[3]), z: p[2] };
+            const side = point.z > 0 ? 'front' : 'back';
+            if (!previous) {
+              paths[side] += `M${point.x} ${point.y}`;
+            } else if (previous.z > 0 !== point.z > 0) {
+              const t = previous.z / (previous.z - point.z);
+              const x = round(previous.x + (point.x - previous.x) * t);
+              const y = round(previous.y + (point.y - previous.y) * t);
+              paths[side === 'front' ? 'back' : 'front'] += `L${x} ${y}`;
+              paths[side] += `M${x} ${y}L${point.x} ${point.y}`;
             } else {
-              open = false;
+              paths[side] += `L${point.x} ${point.y}`;
             }
+            previous = point;
           }
         }
-        return d;
+        return paths;
       };
-      part('grid').setAttribute('d', lines(grid, false));
-      const arcPath = lines(arcs, true);
-      part('arcs').setAttribute('d', arcPath);
-      part('flow').setAttribute('d', arcPath);
+      part('grid').setAttribute('d', split(grid).front);
+      const arcPaths = split(arcs);
+      part('arcs').setAttribute('d', arcPaths.front);
+      part('flow').setAttribute('d', arcPaths.front);
+      part('arcs-disc').setAttribute('d', arcPaths.front);
+      part('flow-disc').setAttribute('d', arcPaths.front);
+      part('arcs-back').setAttribute('d', arcPaths.back);
+      part('flow-back').setAttribute('d', arcPaths.back);
 
       const positions = nodes.map((node, i) => {
         const p = project(node);
@@ -222,19 +253,23 @@
     stroke-linecap: round;
   }
 
+  .globe .halo {
+    opacity: var(--globe-halo);
+  }
+
   .globe .grid {
-    stroke: var(--text);
-    stroke-opacity: 0.1;
+    stroke: var(--globe-ink);
+    stroke-opacity: 0.13;
   }
 
-  .globe .land,
-  .globe .arcs {
-    stroke: var(--accent);
+  .globe .land {
+    stroke: var(--globe-ink);
   }
 
   .globe .arcs {
-    stroke-width: 1.3;
-    stroke-opacity: 0.6;
+    stroke: var(--globe-arc);
+    stroke-width: 1.8;
+    stroke-opacity: 0.8;
   }
 
   .globe .flow {
@@ -244,20 +279,30 @@
     animation: globe-flow 6s linear infinite;
   }
 
+  /* Lines need one colour over the page and another over the planet. */
+  .globe .on-disc .arcs {
+    stroke: var(--globe-arc-disc);
+    stroke-opacity: 1;
+  }
+
+  .globe .on-disc .flow {
+    stroke: var(--globe-pulse-disc);
+  }
+
   .globe .node .core {
-    fill: var(--surface);
-    stroke: var(--accent);
-    stroke-width: 2.5;
+    fill: var(--globe-node);
+    stroke: var(--globe-ink);
+    stroke-width: 3;
   }
 
   .globe .node-main .core {
-    fill: #fff;
-    r: 8px;
+    fill: var(--globe-main);
+    r: 9px;
   }
 
   .globe .ping {
     fill: none;
-    stroke: var(--accent);
+    stroke: var(--globe-ink);
     animation: globe-ping 2.6s ease-out infinite;
   }
 
@@ -266,22 +311,20 @@
   }
 
   .globe .label rect {
-    fill: var(--surface);
-    stroke: var(--line);
+    fill: var(--globe-label);
   }
 
   .globe .label text {
-    fill: var(--text);
+    fill: #fff;
     font: 600 13px var(--font-body);
   }
 
   .globe .label-main rect {
-    fill: var(--accent);
-    stroke: var(--accent);
+    fill: #fff;
   }
 
   .globe .label-main text {
-    fill: var(--on-accent);
+    fill: var(--globe-label);
   }
 
   @keyframes globe-flow {
