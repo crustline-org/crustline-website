@@ -11,21 +11,34 @@
       <stop offset="0" stop-color="var(--globe-from)"></stop>
       <stop offset="1" stop-color="var(--globe-to)"></stop>
     </radialGradient>
-    <radialGradient id="globe-ground">
-      <stop offset="0" stop-color="var(--globe-shadow)"></stop>
-      <stop offset="1" stop-color="var(--globe-shadow)" stop-opacity="0"></stop>
+    <radialGradient id="globe-rim" cx="0.54" cy="0.56" r="0.56">
+      <stop offset="0.74" stop-color="var(--globe-air)" stop-opacity="0"></stop>
+      <stop offset="0.92" stop-color="var(--globe-air)" stop-opacity="0.2"></stop>
+      <stop offset="1" stop-color="var(--globe-air)" stop-opacity="0.65"></stop>
     </radialGradient>
+    <radialGradient id="globe-halo">
+      <stop offset="0.79" stop-color="var(--globe-air)" stop-opacity="1"></stop>
+      <stop offset="0.85" stop-color="var(--globe-air)" stop-opacity="0.5"></stop>
+      <stop offset="0.92" stop-color="var(--globe-air)" stop-opacity="0.15"></stop>
+      <stop offset="1" stop-color="var(--globe-air)" stop-opacity="0"></stop>
+    </radialGradient>
+    <clipPath id="globe-disc"><circle cx="430" cy="430" r="400"></circle></clipPath>
   </defs>
-  <ellipse cx="430" cy="856" rx="330" ry="34" fill="url(#globe-ground)"></ellipse>
+  <circle cx="430" cy="430" r="505" fill="url(#globe-halo)" class="halo"></circle>
   <path data-part="arcs-back" class="arcs"></path>
   <path data-part="flow-back" class="flow"></path>
-  <circle cx="430" cy="430" r="400" fill="url(#globe-fill)" stroke="var(--globe-edge)"></circle>
+  <circle cx="430" cy="430" r="400" fill="url(#globe-fill)"></circle>
+  <circle cx="430" cy="430" r="400" fill="url(#globe-rim)"></circle>
   <path data-part="grid" class="grid"></path>
   <path data-part="land0" class="land" stroke-opacity="0.45" stroke-width="3"></path>
   <path data-part="land1" class="land" stroke-opacity="0.75" stroke-width="4"></path>
   <path data-part="land2" class="land" stroke-opacity="1" stroke-width="5"></path>
   <path data-part="arcs" class="arcs"></path>
   <path data-part="flow" class="flow"></path>
+  <g class="on-disc" clip-path="url(#globe-disc)">
+    <path data-part="arcs-disc" class="arcs"></path>
+    <path data-part="flow-disc" class="flow"></path>
+  </g>
   <g data-part="nodes"></g>
   <g data-part="labels" class="labels"></g>
 </svg>
@@ -178,6 +191,8 @@
       const arcPaths = split(arcs);
       part('arcs').setAttribute('d', arcPaths.front);
       part('flow').setAttribute('d', arcPaths.front);
+      part('arcs-disc').setAttribute('d', arcPaths.front);
+      part('flow-disc').setAttribute('d', arcPaths.front);
       part('arcs-back').setAttribute('d', arcPaths.back);
       part('flow-back').setAttribute('d', arcPaths.back);
 
@@ -238,6 +253,10 @@
     stroke-linecap: round;
   }
 
+  .globe .halo {
+    opacity: var(--globe-halo);
+  }
+
   .globe .grid {
     stroke: var(--globe-ink);
     stroke-opacity: 0.13;
@@ -258,6 +277,16 @@
     stroke-width: 3.2;
     stroke-dasharray: 9 170;
     animation: globe-flow 6s linear infinite;
+  }
+
+  /* Lines need one colour over the page and another over the planet. */
+  .globe .on-disc .arcs {
+    stroke: var(--globe-arc-disc);
+    stroke-opacity: 1;
+  }
+
+  .globe .on-disc .flow {
+    stroke: var(--globe-pulse-disc);
   }
 
   .globe .node .core {
@@ -291,11 +320,11 @@
   }
 
   .globe .label-main rect {
-    fill: var(--globe-label-main);
+    fill: #fff;
   }
 
   .globe .label-main text {
-    fill: #fff;
+    fill: var(--globe-label);
   }
 
   @keyframes globe-flow {

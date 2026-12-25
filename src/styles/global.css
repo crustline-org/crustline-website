@@ -24,18 +24,19 @@
   --on-field: #ffffff;
   --on-field-muted: #dbe6fd;
 
-  /* The planet takes the tone of the page; its land and lines are blue. */
-  --globe-from: #ffffff;
-  --globe-to: #e3e9f2;
-  --globe-edge: #c3cddd;
-  --globe-ink: #1550cc;
-  --globe-arc: #1550cc;
-  --globe-pulse: #0b2a6b;
-  --globe-node: #ffffff;
-  --globe-main: #1550cc;
-  --globe-label: #1b2740;
-  --globe-label-main: #1550cc;
-  --globe-shadow: rgba(13, 34, 84, 0.16);
+  /* The planet is the navy of the logo in both themes. Lines have separate colours over the page and over the disc. */
+  --globe-from: #2c5296;
+  --globe-to: #0b1a36;
+  --globe-air: #6ea3ff;
+  --globe-halo: 0.32;
+  --globe-ink: #d5e3ff;
+  --globe-arc: #3d78e8;
+  --globe-pulse: #12284b;
+  --globe-arc-disc: #6ea3ff;
+  --globe-pulse-disc: #ffffff;
+  --globe-node: #12284b;
+  --globe-main: #ffffff;
+  --globe-label: #1550cc;
 
   --font-body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-head: var(--font-body);
@@ -66,17 +67,11 @@
   --warn: #f0c36b;
   --warn-bg: #453a22;
 
-  --globe-from: #3d4b64;
-  --globe-to: #242e40;
-  --globe-edge: #5a6a86;
-  --globe-arc: #94b8ff;
+  --globe-from: #35609f;
+  --globe-to: #10213f;
+  --globe-halo: 0.26;
+  --globe-arc: #6ea3ff;
   --globe-pulse: #ffffff;
-  --globe-ink: #94b8ff;
-  --globe-node: #1e2634;
-  --globe-main: #ffffff;
-  --globe-label: #141b28;
-  --globe-label-main: #1550cc;
-  --globe-shadow: transparent;
 }
 
 @media (max-width: 760px) {
