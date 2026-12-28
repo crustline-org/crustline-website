@@ -1,0 +1,122 @@
+---
+/**
+ * Covers the page with the turning ring while it loads, or while the next page of this site is on
+ * its way. Whoever waits only a moment never sees it.
+ */
+---
+
+<div class="loader" data-loader hidden>
+  <canvas aria-hidden="true"></canvas>
+  <span class="hidden-text" role="status"></span>
+</div>
+
+<script>
+  import { CLOSING, closing, paint, type Pose, waiting } from '../scripts/ring';
+
+  const PATIENCE_MS = 400;
+  /** The visitor may have stopped the next page, and nothing tells us. */
+  const NEXT_LIMIT_MS = 15_000;
+  /** On a very slow connection the text is there long before the pictures, and can be read. */
+  const FIRST_LIMIT_MS = 4_000;
+
+  const place = document.querySelector<HTMLElement>('[data-loader]')!;
+  const canvas = place.querySelector('canvas')!;
+  const text = place.querySelector('span')!;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer = 0;
+  let limit = 0;
+  let frame = 0;
+  let started = 0;
+  let closed: { from: Pose; at: number } | null = null;
+
+  function hide(): void {
+    clearTimeout(timer);
+    clearTimeout(limit);
+    cancelAnimationFrame(frame);
+    closed = null;
+    place.hidden = true;
+    text.textContent = '';
+  }
+
+  function draw(): void {
+    const now = performance.now();
+    const since = (time: number) => (now - time) / 1000;
+    if (closed && since(closed.at) >= CLOSING) return hide();
+    const pose = closed ? closing(closed.from, since(closed.at)) : waiting(since(started));
+    paint(canvas, still.matches ? waiting(0) : pose);
+    frame = requestAnimationFrame(draw);
+  }
+
+  /** Shows the ring, unless `finish` or `hide` comes first. */
+  function wait(patience: number, most: number): void {
+    hide();
+    timer = window.setTimeout(() => {
+      place.hidden = false;
+      text.textContent = 'Loading';
+      started = performance.now();
+      draw();
+    }, patience);
+    limit = window.setTimeout(finish, most);
+  }
+
+  function finish(): void {
+    if (place.hidden || still.matches) return hide();
+    clearTimeout(limit);
+    const at = performance.now();
+    closed ??= { from: waiting((at - started) / 1000), at };
+  }
+
+  if (document.readyState !== 'complete') {
+    // The time counts from the first byte: the page before this one showed the ring until then.
+    const [page] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    wait(Math.max(0, PATIENCE_MS - performance.now() + (page?.responseStart ?? 0)), FIRST_LIMIT_MS);
+    addEventListener('load', finish, { once: true });
+  }
+
+  document.addEventListener('click', (event) => {
+    const link = event.target instanceof Element ? event.target.closest('a') : null;
+    const isPlain = event.button === 0 && !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
+    if (!link || !isPlain || event.defaultPrevented || link.target || link.hasAttribute('download')) return;
+    const { origin, pathname, search } = location;
+    // A place on this page needs no waiting.
+    if (link.origin !== origin || (link.pathname === pathname && link.search === search)) return;
+    wait(PATIENCE_MS, NEXT_LIMIT_MS);
+  });
+
+  // The browser can bring this page back as it was left.
+  addEventListener('pageshow', (event) => {
+    if (event.persisted) hide();
+  });
+</script>
+
+<style>
+  .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-content: center;
+    background: var(--bg);
+    animation: appear 0.2s ease-out;
+  }
+
+  .loader[hidden] {
+    display: none;
+  }
+
+  canvas {
+    width: 132px;
+    height: 132px;
+  }
+
+  .hidden-text {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
