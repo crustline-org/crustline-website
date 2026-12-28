@@ -2,19 +2,22 @@
 layout: ../../layouts/Docs.astro
 title: First start
 section: Getting started
-description: The setup wizard creates your server identity on your machine. You need no account, email address or website.
+description: The installer creates your server identity on your machine. You need no account, email address or website.
 ---
 
-## What the wizard asks
+## What the installer asks
 
-1. **Create the identity.** The wizard creates the server identity and shows the recovery phrase and the Server ID once. Write the phrase down and confirm it before you continue. You can also save a backup package of the identity, or restore an existing identity from its phrase. Restoring does not need a network connection.
-2. **Choose who can see the server.** Pick a [visibility mode](/docs/visibility-modes/). The choice decides whether your address is shared with hubs.
-3. **Check the external address.** The wizard detects the address players will use and asks whether it may open the port on your router automatically.
-4. **Connect your engine.** Pick one of the installed adapters. It fills in the compatibility details players need.
+1. **Create the identity.** The installer creates the server identity and shows the recovery phrase and the Server ID once. Write the phrase down before you continue. To move an existing server to this machine, enter its phrase instead.
+2. **Choose who can see the server.** Pick a [visibility mode](/docs/visibility-modes/). Public lists the server with its address. Protected lists it with the address of a relay.
+3. **Give the address players use.** The installer does not find your public address or open ports on a home router yet. Enter the address and open port 7443 yourself.
+4. **Name your game.** For SA-MP and open.mp, the node reads the name and the number of players from the running game server. For other games, you enter them. [Connect your server](/docs/connect-your-server/) shows what each game needs.
 5. **Set the update policy.** Regular updates are your choice: by themselves with a delay and never while players are online, or only by you. Important updates [install by themselves](#important-updates), and you cannot turn that off.
-6. **Get your invitation.** The wizard gives you an invite link and a QR code.
 
-> **Public mode cannot be undone.** Once the address is announced, everyone can learn it. Start in Private if you are unsure.
+At the end, the installer tells you which hubs list your server.
+
+> **Public mode cannot be undone.** Once the address is announced, everyone can learn it.
+
+> **Invitations do not exist yet.** A Private server is not listed anywhere, and players cannot join it for now.
 
 ## Important updates
 
@@ -31,6 +34,6 @@ Servers in Protected mode and in Docker do not update themselves. Look for new v
 
 ## Check the result
 
-In Public mode, hubs check whether players can reach your server and report the result in plain words.
+In Public mode, each hub that lists your server tries to connect to its sign-in port from outside, and the panel reports the result in plain words. The port of the game itself is not checked.
 
 The local panel shows the same information at any time: whether the server is listed, its mode, the hubs that show it, the accepted sign-in methods, accounts and bans, and the state of updates. The panel is a page that only this computer can open. Remote access is off.

@@ -25,4 +25,4 @@ The goal is a network that keeps working even if the original developers and all
 
 ## Where to go next
 
-Read [First start](/docs/first-start/) to see what the setup wizard asks, then [Visibility modes](/docs/visibility-modes/) before you decide who can see your server.
+Read [Connect your server](/docs/connect-your-server/) to see what works with your game, [First start](/docs/first-start/) to see what the installer asks, and [Visibility modes](/docs/visibility-modes/) before you decide who can see your server.

@@ -6,7 +6,7 @@ import NetworkStats from '../components/NetworkStats.astro';
 const guarantees = [
   {
     title: 'Open specification',
-    text: 'Anyone can read it and build a compatible hub or client.',
+    text: 'The code is open, and a specification for independent hubs and clients is being written.',
     icon: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
   },
   {
@@ -42,13 +42,13 @@ const steps = [
   },
   {
     title: 'Choose who can see you',
-    text: 'Go public in the catalog, or stay private and invite only. The local panel shows whether players can reach you.',
-    pills: ['Public', 'Private'],
+    text: 'Go public in the catalog, or hide your address behind a relay. The local panel shows whether hubs can reach you.',
+    pills: ['Public', 'Protected'],
   },
   {
-    title: 'Share your invite',
-    text: 'You get a link and a QR code. Players join from any hub, from a saved server or straight from the link.',
-    pills: ['Invite link', 'QR code', 'Any hub'],
+    title: 'Players find you',
+    text: 'Your server appears on every hub you announce to. Players who joined before reach you without any hub, because their program remembers you.',
+    pills: ['Any hub', 'Saved servers', 'No password'],
   },
 ];
 
@@ -63,7 +63,7 @@ const faq = [
   },
   {
     q: 'Can one hub ban my server everywhere?',
-    a: 'No. A hub decides only what it shows itself. Each player’s client works out reputation from signed statements, and there is no global score.',
+    a: 'No. A hub decides only what it shows itself. The other hubs keep showing you, and players who know your server need no hub at all.',
   },
 ];
 ---
@@ -81,6 +81,9 @@ const faq = [
       <a class="btn btn-ghost" href="#compare">See what changes for you</a>
     </div>
     <p class="note">No account. No listing approval. Runs beside the launcher you use today.</p>
+    <p class="note">
+      Early version: there is no public release yet. <a href="/docs/connect-your-server/">See what works with your game today.</a>
+    </p>
   </section>
 
   <section class="wrap trust" id="trust">
@@ -210,7 +213,7 @@ const faq = [
   <section class="cta">
     <div class="wrap">
       <h2>Ready to list your server?</h2>
-      <p>Setup is a short wizard. You can leave at any time and take your players and bans with you.</p>
+      <p>Setup is a short list of questions. You can leave at any time and take your players and bans with you.</p>
       <div class="actions">
         <a class="btn btn-invert" href="/docs/first-start/">List your server</a>
         <a class="btn btn-outline" href="/docs/">Read the docs</a>

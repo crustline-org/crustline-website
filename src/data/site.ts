@@ -24,6 +24,7 @@ export const DOCS_NAV: DocsGroup[] = [
     title: 'Getting started',
     items: [
       { label: 'Introduction', href: '/docs/' },
+      { label: 'Connect your server', href: '/docs/connect-your-server/' },
       { label: 'First start', href: '/docs/first-start/' },
     ],
   },
