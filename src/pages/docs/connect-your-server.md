@@ -20,6 +20,7 @@ One program, the Crustline node, runs beside your game server on the same machin
 | **open.mp** | Read from the game | With a [component](https://github.com/crustline-org/crustline-core/tree/main/adapters/open-mp) | Yes |
 | **FasterMP** | Players from a resource, the name from you | Through the door of the node | Yes, with a [resource](https://github.com/crustline-org/crustline-core/tree/main/adapters/fastermp) |
 | **AmericasM** | Players from a resource, the name from you | Through the door of the node | Yes, with a [resource](https://github.com/crustline-org/crustline-core/tree/main/adapters/americasm) |
+| **VI:MP** | Read from the game | Through the door of the node | Yes, with a [resource](https://github.com/crustline-org/crustline-core/tree/main/adapters/vi-mp) |
 | **ReVIvedMP** | Read from the game | Through the door of the node | Only at the door |
 | **SA-MP** | Read from the game, not yet tried with an original server | No | No |
 | **Any other game** | The name you give | With the [C library](https://github.com/crustline-org/crustline-core/blob/main/docs/sdk.md) or the [local API](https://github.com/crustline-org/crustline-core/blob/main/docs/local-api.md) | If your game asks the node |
