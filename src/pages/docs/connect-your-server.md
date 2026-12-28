@@ -9,7 +9,13 @@ description: What you install beside your game server, and what works with each 
 
 One program, the Crustline node, runs beside your game server on the same machine. It announces the server to several hubs and signs players in. Your game server, its mods and its own way in stay as they are.
 
-> **There is no public release yet.** The installers exist and are tested, but only with test keys. Today you can build the node from [source](https://github.com/crustline-org/crustline-core) and try it. Do not plan a live server around it yet.
+> **This is an early release, 0.1.0.** One person signs it for now, and the installer for Windows has not been tried on many machines. It is meant for owners who want to try Crustline with us. The [installation guide](https://github.com/crustline-org/crustline-core/blob/main/docs/installation.md) has the commands.
+
+When the installer asks you to compare the RepoID, it has to be this one:
+
+```text
+e109ad2c1dea4df4142750d69423249c35cca875e29f6d9a7e8d9af9932107e4
+```
 
 ## What works with your game
 
